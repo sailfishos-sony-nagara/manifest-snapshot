@@ -1,0 +1,113 @@
+# Created: 2026-07-12 18:26:26
+# Android root: /android
+
+bionic: 8 local commits:
+  8eb66e501 Matti Lehtimäki: (hybris) Add support for get and list of properties.
+  cdf128d6d Ricardo Salveti de Araujo: (hybris) bionic_tls.h: shifting TLS slots to avoid conflicts with libc/hybris
+  1f032712b Simonas Leleiva: (hybris) disable tls usage in locale.cpp, to avoid problems with libhybris
+  f37a25104 Ilya Bizyaev: (hybris) Fix TLS slots for x86 Aligns with this libhybris patch: https://github.com/libhybris/libhybris/pull/370
+  b61717555 Franz-Josef Haider: (hybris) don't fail because of fsetxattr
+  aaa0cadcc NeKit: (halium) libdl: neutralize cfi_slowpath_common as it breaks libhybris
+  c1092a49c Franz-Josef Haider: (hybris) Fix __get_tls and related functions (>=Android 11)
+  99b9fe800 TheKit: (halium) disable GWP-ASan and use emulated TLS in libc by default
+  rewound from 99b9fe8000d739763fb82371a8b936a21b009e46 to c9fb1e8640d34e81966f3ff874bc310cabc151bf
+
+build/make: 1 local commits:
+  872464070f Matti Lehtimäki: (hybris) Reduce vendorimage build size.
+  rewound from 872464070f2f526963be3a390ad74eb883c5ad36 to bc95152efc6a43f3b103b1848c946e9bf8d4e493
+
+device/qcom/sepolicy_vndr/sm8450: 1 local commits:
+  be50ac55c Rinigus: sepolicy_vndr: Add vendor_nfc_prop
+  rewound from be50ac55cd2fe20818c21c3e18ed0464be8fbb4a to 18d273ed9db3fc5904090f78348c3c2e86330d07
+
+frameworks/av: 2 local commits:
+  a17961995f Simonas Leleiva: (hybris) AudioService is disabled in hybris adaptations
+  7f6b0acea1 Matti Lehtimaki: (hybris) Fix 32-bit vs 64-bit size mismatch in codecs.
+  rewound from 7f6b0acea17e08eed850da84ed17c5b1918aeaab to d13d76251008ebe64f33106f8011d34ff9050d55
+
+frameworks/native: 6 local commits:
+  4ecfd11632 Matti Lehtimäki: (hybris) Disable starting unneeded services.
+  806a906cee Simonas Leleiva: (hybris) Pick GLES shared objects from appropriate paths (32-bit case)
+  becd8aa5ea David Greaves: (hybris) Use private __get_tls_hooks from bionic
+  9d77efc5c3 Franz-Josef Haider: (hybris) do not expose EGL_ANGLE_platform_angle, otherwise libhybris clients get confused.
+  5e69ad03c6 Matti Lehtimaki: (hybris) Add native buffer compat define.
+  e046b6193e Matti Lehtimaki: (hybris) Fix build with gcc
+  rewound from e046b6193e7672774fb3a0f4f0011f13b6686c3d to 8d723cfc08c7f1940b5c9cfb2f07fcf9bab4a15a
+
+hardware/libhardware: 3 local commits:
+  f72c9a99 Siteshwar Vashisht: (hybris) Add aapcs float handling to audio api headers
+  12d9be4b Matti Lehtimaki: (hybris) Search for libraries first from /usr/libexec/droid-hybris/system/lib/hw/.
+  c9a3d8e5 Franz-Josef Haider: (hybris) gps.h Use proper aapcs attribute with functions with float arguments
+  rewound from c9a3d8e5af9474c679916faf3d6abb0387c383b6 to b923f817e9a095748f7ee86600586c9ff1c56c01
+
+hardware/qcom-caf/common: 1 local commits:
+  b45788f Arian: qcril-database: Add host tool to generate qcrilNr.db from migrations
+  rewound from b45788fa497b5d867e704824fee405952ff52e1c to dd56f9a82ff2c3fdfe6257ed266cee3c373b8290
+
+hardware/qcom-caf/sm8450/audio/primary-hal: 2 local commits:
+  204b9f401 Rinigus: Add missing include agm_ipc_service/inc
+  b36281b30 Rinigus: hal: Guard primary audio HAL in case target provides prebuilt
+  rewound from b36281b30284013a8c6e5d19ea7a93d29341694f to 187fc27a56482f691e3f5c98d0e69924237a7fa8
+
+system/core: 42 local commits:
+  6a49c106f David Greaves: (hybris) Add PATH variable with needed paths. Define 32-bit LD_LIBRARY_PATH for 32-bit devices
+  eac624829 David Greaves: (hybris) Don't create/mount dev/proc/sys... when booting with Mer
+  4f8b2b017 David Greaves: (hybris) Mer can specify mis-alignment handling - this is the wrong place to set it
+  06050535f David Greaves: (hybris) Mount points are handled by Mer
+  ae88a29f0 David Greaves: (hybris) Systemd handles control groups
+  c903988f0 David Greaves: (hybris) Mer uses udev
+  25220a430 David Greaves: (hybris) Add a ready trigger to init to run post boot
+  49f0d0b8a David Greaves: (hybris) Notify Mer's systemd that we're done
+  3133cd465 David Greaves: (hybris) Disable usb import
+  7f0c754c6 Simonas Leleiva: (hybris) allow system group to trigger haptics
+  65eb444e6 Simonas Leleiva: (hybris) trigger late_start on property change
+  1f3e2882b Ricardo Salveti de Araujo: (hybris) property_service.c: adding support for getprop and listprop
+  3fce41fdf Simonas Leleiva: (hybris) reach main init state
+  bf1fe3a5e Matti Lehtimäki: (hybris) Disable setting hostname and domainname in init.rc.
+  1af306fa9 Martin Ghosal: (hybris) Disable all zygote variations
+  0338753c2 Martin Ghosal: (hybris) Disable ueventd service
+  de4bf8010 Matti Lehtimäki: (hybris) Disable SELinux
+  e83e7018a Matti Lehtimäki: (hybris) Properly handle shutdown from Mer.
+  adf4a8afc Matti Lehtimäki: (hybris) Use services from /usr/libexec/droid-hybris/system/etc/init/.
+  5bb2505b6 Franz-Josef Haider: (hybris) don't try to mount since mer handles this
+  e7be66faf Franz-Josef Haider: (hybris) avoid attempting to mount partitions, mer/systemd handles this
+  3cd25ca72 Franz-Josef Haider: (hybris) load services from droid-hybris as early as possible
+  da3513416 Franz-Josef Haider: (hybris) disable the usage of libprocessgroup, since it is incompatible.
+  72016c4fa Franz-Josef Haider: (hybris) ignore "mount" and "mkdir /tmp" commands entirely.
+  3a114c9f9 Matti Lehtimäki: (hybris) Fix actdead charging animation. MER#1949
+  2a779511a Matti Kosola: (hybris) Disable usb config.
+  a95338209 Franz-Josef Haider: (hybris) Disable /mnt tmpfs creation
+  db0550433 Matti Lehtimäki: (hybris) Disable init_user0 which is not needed on Mer.
+  b5cdc31fc Franz-Josef Haider: (hybris) Don't create/mount proc, apex, dev/null, random, ...
+  67baee033 Franz-Josef Haider: (hybris) change /system/bin/init to /sbin/droid-hal-init
+  28ae6044e Franz-Josef Haider: (hybris) Don't bail out if failed to initialize property area
+  c16442622 Franz-Josef Haider: (hybris) create /dev/socket during first stage
+  36613caaa Franz-Josef Haider: (hybris) Do not SetupMountNamespaces()
+  5cf6fddcd Franz-Josef Haider: (hybris) Do not launch /system/bin/vdc
+  ab3d3fe3f Juho Hämäläinen: (hybris) Allow input group to use vibrator.
+  8e16cec48 Juho Hämäläinen: (hybris) Allow input group to use old vibrator.
+  bbce810a8 Dinesh Manajipet: (hybris) Override binding to netlink multicast group from env
+  4ce710cb3 Matti Lehtimäki: (hybris) Set ro.cold_boot_done property at end of early init.
+  99868f8dd Matti Lehtimaki: (hybris) Revert "Returns a service parse error on overrides across the treble boundary."
+  a046012a0 Matti Lehtimaki: (hybris) Trigger also trigger_restart_framework
+  319d719c8 Matti Lehtimäki: (hybris) Prevent first stage switch root
+  a41c5ab9e Matti Lehtimaki: (hybris) Do not change permissions or /tmp
+  rewound from a41c5ab9eb83696c9fa11c9ea93cc2c0077774d8 to ec299bf6da55702b7b9675d60a0faf2815f0dc6d
+
+system/media: 1 local commits:
+  a68a99c4 Matti Lehtimäki: (hybris) Remove typed enum usage from audio headers
+  rewound from a68a99c47650b9d0f2fd9832dcaedc86851a0a27 to a72f7e8f0039a005ae897e5827ce004726020a70
+
+hardware/qcom-caf/sm8450/audio/agm: 1 local commits:
+  7f8383c Rinigus: agm: Allow using prebuilt AGM from target
+  rewound from 7f8383c29970d3a2c0a705c8b290b34577d41318 to 5655ea46b94413671cf3b9af14651191c4449dc1
+
+system/apex: 2 local commits:
+  62160f50 Matti Lehtimäki: (hybris) Prevent using dm-verity for apexes
+  9dfbd3fd Rinigus: Don't wait for vold
+  rewound from 9dfbd3fd7826e32dc482c91cea864e37436528d3 to 62e364d816a2c8cc8c0ffee1f03c2c6eab96e623
+
+system/hardware/interfaces: 1 local commits:
+  e858470 Rinigus: Add kernel wakelock to reflect Android wakelock requests
+  rewound from e85847048987149f898d3918ee4d8e78ce112a3d to edfb92377e997db719e94e13848b417253736356
+
