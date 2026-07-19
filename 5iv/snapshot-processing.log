@@ -1,5 +1,5 @@
-# Created: 2026-07-13 19:39:27
-# Android root: /parentroot/mnt/datas/nagara/hadk
+# Created: 2026-07-19 12:21:36
+# Android root: /mnt/datas/nagara/hadk
 
 bionic: 8 local commits:
   Matti Lehtimäki: (hybris) Add support for get and list of properties.
@@ -23,7 +23,7 @@ device/qcom/sepolicy_vndr/sm8450: 1 local commits:
 frameworks/av: 2 local commits:
   Simonas Leleiva: (hybris) AudioService is disabled in hybris adaptations
   Matti Lehtimaki: (hybris) Fix 32-bit vs 64-bit size mismatch in codecs.
-  rewound to f9e221dec9c764e6599e036f4d97f24f9ac7887a
+  rewound to d3075fbfd3aa59a541a025388f0fd744d045940c
 
 frameworks/native: 6 local commits:
   Matti Lehtimäki: (hybris) Disable starting unneeded services.
@@ -32,7 +32,7 @@ frameworks/native: 6 local commits:
   Franz-Josef Haider: (hybris) do not expose EGL_ANGLE_platform_angle, otherwise libhybris clients get confused.
   Matti Lehtimaki: (hybris) Add native buffer compat define.
   Matti Lehtimaki: (hybris) Fix build with gcc
-  rewound to 032aed4e72df226c830ffce9f3b589db14e60a72
+  rewound to bb156c091b21aab6e5752bc7368832065c2fa0c8
 
 hardware/libhardware: 3 local commits:
   Siteshwar Vashisht: (hybris) Add aapcs float handling to audio api headers
@@ -49,7 +49,7 @@ hardware/qcom-caf/sm8450/audio/primary-hal: 2 local commits:
   Rinigus: hal: Guard primary audio HAL in case target provides prebuilt
   rewound to 187fc27a56482f691e3f5c98d0e69924237a7fa8
 
-system/core: 42 local commits:
+system/core: 43 local commits:
   David Greaves: (hybris) Add PATH variable with needed paths. Define 32-bit LD_LIBRARY_PATH for 32-bit devices
   David Greaves: (hybris) Don't create/mount dev/proc/sys... when booting with Mer
   David Greaves: (hybris) Mer can specify mis-alignment handling - this is the wrong place to set it
@@ -92,6 +92,7 @@ system/core: 42 local commits:
   Matti Lehtimaki: (hybris) Trigger also trigger_restart_framework
   Matti Lehtimäki: (hybris) Prevent first stage switch root
   Matti Lehtimaki: (hybris) Do not change permissions or /tmp
+  Matti Lehtimaki: (hybris) Use linkerconfig from /usr/libexec/droid-hybris/system/bin
   rewound to ec299bf6da55702b7b9675d60a0faf2815f0dc6d
 
 system/media: 1 local commits:
@@ -110,4 +111,8 @@ system/apex: 2 local commits:
 system/hardware/interfaces: 1 local commits:
   Rinigus: Add kernel wakelock to reflect Android wakelock requests
   rewound to edfb92377e997db719e94e13848b417253736356
+
+system/linkerconfig: 1 local commits:
+  Matti Lehtimaki: (hybris) Add /usr/libexec/droid-hybris/system/ and /system_ext paths to permitted paths
+  rewound to 4d7afd61b0361e6eb4c8b3973ace09e7825e8a09
 
